@@ -1,0 +1,114 @@
+{
+"comment":"using https://github.com/firedanceio/kicad-skew/",
+ "measure": [
+  "/DFP_DP/DP*",
+  "/DFP_DP/ML*",
+  "/DFP_USB/TX_*",
+  "/DFP_USB/DS_SS*",
+  "/DFP_USB/SS*",
+  "/MUX/TX*",
+  "/MUX/RX*",
+  "Net-(U4-TX*",
+  "/UFP/USB_TX*",
+  "/UFP/USB_RX*",
+  "/UFP/USB_D*"
+ ],
+ "rules": [
+  {
+   "type": "pairs",
+   "label": "DP0 TUSB-capacitor",
+   "match": "/DFP_DP/DP0P$",
+   "p": "DP0P",
+   "n": "DP0N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "DP1 TUSB-capacitor",
+   "match": "/DFP_DP/DP1P$",
+   "p": "DP1P",
+   "n": "DP1N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "DP2 TUSB-capacitor",
+   "match": "/DFP_DP/DP2P$",
+   "p": "DP2P",
+   "n": "DP2N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "DP3 TUSB-capacitor",
+   "match": "/DFP_DP/DP3P$",
+   "p": "DP3P",
+   "n": "DP3N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "DP capacitor-ESD",
+   "match": "/DFP_DP/ML[0-3]_P$",
+   "p": "_P",
+   "n": "_N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "DP ESD-connector",
+   "match": "/DFP_DP/ML_LANE[0-3]_P$",
+   "p": "_P",
+   "n": "_N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "USB-A SS (TUSB side)",
+   "match": "/DFP_USB/(TX|DS_SSTX|DS_SSRX)_P$",
+   "p": "_P",
+   "n": "_N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "USB-A SS (connector side)",
+   "match": "/DFP_USB/SS(TX|RX)\\+$",
+   "p": "+",
+   "n": "-",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "Upstream MUX",
+   "match": "/MUX/(TX|RX)[12]P$",
+   "p": "P",
+   "n": "N",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "Upstream TUSB capacitors",
+   "match": "Net-\\(U4-TX[12]P\\)$",
+   "p": "P)",
+   "n": "N)",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "Upstream connector",
+   "match": "/UFP/USB_(TX|RX)[12]\\+$",
+   "p": "+",
+   "n": "-",
+   "max": 0.1
+  },
+  {
+   "type": "pairs",
+   "label": "Upstream USB2",
+   "match": "/UFP/USB_D\\+$",
+   "p": "+",
+   "n": "-",
+   "max": 3.0
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+(version 1)
+# =====================================================================
+#  JLCPCB design rules for KiCad 7 / 8 / 9  --  4 layer, 1 oz outer copper
+#  Source: JLCPCB Rigid PCB Manufacturing Capabilities page (2026)
+#
+#  Install: save as <your_project>.kicad_dru next to the .kicad_pro,
+#  or paste into Board Setup > Design Rules > Custom Rules.
+#
+#  Also set in Board Setup (not expressible in .kicad_dru):
+#    Solder Mask/Paste > Solder mask expansion: 0 mm (1:1 is supported)
+#    Solder Mask/Paste > Solder mask min web width: 0.10 mm
+#      (0.13 mm for black/white mask, 0.20 mm for 2 oz copper)
+#
+#  Later rules override earlier ones when both match.
+#  These are hard manufacturing minimums. Extra-cost thresholds:
+#    - via hole 0.15 mm (any diameter) costs more
+#    - via hole 0.20/0.25 mm with diameter < 0.45 mm costs more
+#    - preferred min via: 0.3 mm hole / 0.45 mm+ diameter
+# =====================================================================
+
+(rule "Track width"
+  (constraint track_width (min 0.09mm))
+  (condition "A.Type == 'Track'"))
+
+(rule "Track to track clearance"
+  (constraint clearance (min 0.09mm))
+  (condition "A.Type == 'Track' && B.Type == A.Type"))
+
+(rule "Pad to track clearance"
+  (constraint clearance (min 0.1mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Track'"))
+
+(rule "SMD pad to SMD pad clearance"
+  (constraint clearance (min 0.15mm))
+  (condition "A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'"))
+
+(rule "BGA pad to track clearance"
+  (constraint clearance (min 0.09mm))
+  (condition "A.Fabrication_Property == 'BGA pad' && B.Type == 'Track'"))
+
+(rule "Copper to board edge (routed)"
+  (constraint edge_clearance (min 0.2mm)))
+# Use 0.4 mm instead if the board will be V-cut panelized.
+
+# ---------- Vias ----------
+(rule "Via hole size"
+  (constraint hole_size (min 0.15mm))
+  (condition "A.Type == 'Via'"))
+
+(rule "Via diameter"
+  (constraint via_diameter (min 0.25mm))
+  (condition "A.Type == 'Via'"))
+
+(rule "Via annular ring"
+  (constraint annular_width (min 0.05mm))
+  (condition "A.Type == 'Via'"))
+
+(rule "Via hole to track"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Via' && B.Type == 'Track'"))
+
+(rule "Via hole to inner copper"
+  (layer inner)
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Via'"))
+
+# ---------- Pad holes ----------
+(rule "Min drill (plated pads)"
+  (constraint hole_size (min 0.15mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+(rule "Min NPTH"
+  (constraint hole_size (min 0.5mm))
+  (condition "A.Pad_Type == 'NPTH, mechanical'"))
+
+(rule "Min plated slot width"
+  (constraint hole_size (min 0.35mm))
+  (condition "A.Type == 'Pad' && A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y"))
+
+(rule "Min non-plated slot width"
+  (constraint hole_size (min 1.0mm))
+  (condition "A.Type == 'Pad' && !A.isPlated() && A.Hole_Size_X != A.Hole_Size_Y"))
+
+(rule "Castellated hole size"
+  (constraint hole_size (min 0.5mm))
+  (condition "A.Fabrication_Property == 'Castellated pad'"))
+
+(rule "PTH annular ring"
+  (constraint annular_width (min 0.15mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+# JLCPCB recommends 0.20 mm or more.
+
+(rule "PTH hole to track"
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.isPlated() && B.Type == 'Track'"))
+# 0.35 mm recommended.
+
+(rule "NPTH hole to track"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Pad_Type == 'NPTH, mechanical' && B.Type == 'Track'"))
+
+(rule "PTH pad hole to inner copper"
+  (layer inner)
+  (constraint hole_clearance (min 0.3mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+# ---------- Hole to hole ----------
+(rule "Hole to hole (pads)"
+  (constraint hole_to_hole (min 0.45mm))
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'"))
+
+(rule "Hole to hole (via to via)"
+  (constraint hole_to_hole (min 0.2mm))
+  (condition "A.Type == 'Via' && B.Type == 'Via'"))
+
+# ---------- Silkscreen ----------
+(rule "Silkscreen text"
+  (constraint text_thickness (min 0.15mm))
+  (constraint text_height (min 1.0mm))
+  (condition "A.Layer == '?.Silkscreen' && (A.Type == 'Text' || A.Type == 'Text Box')"))
+
+(rule "Pad to silkscreen"
+  (layer outer)
+  (constraint silk_clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && (B.Type == 'Text' || B.Type == 'Graphic' || B.Type == 'Text Box')"))
+
+# ---------- Heavier copper (uncomment and edit the rules above) ----------
+# 2 oz:   track/space 0.15 mm, PTH annular 0.254 mm, mask web 0.20 mm
+# (outer copper above 2 oz is only offered on 2-layer boards)

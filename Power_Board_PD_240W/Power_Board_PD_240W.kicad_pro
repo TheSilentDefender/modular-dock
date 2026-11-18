@@ -78,14 +78,6 @@
       ],
       "drc_exclusions": [
         [
-          "clearance|123522432|50538848|a7498dc0-cc0b-4463-a08b-30bf96e17aa1|85306a90-1883-4f83-b0a1-7166e0f9ac74",
-          ""
-        ],
-        [
-          "clearance|126473288|50547084|02793083-93f5-41f5-a069-8b47d0245375|85306a90-1883-4f83-b0a1-7166e0f9ac74",
-          ""
-        ],
-        [
           "hole_clearance|133450000|36900000|326826b2-93d8-4ece-ab4e-1da650c7913d|76360a03-655f-47da-975b-d2da40c2de0d",
           ""
         ]
@@ -176,7 +168,7 @@
         "min_track_width": 0.0,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
-        "solder_mask_to_copper_clearance": 0.0,
+        "solder_mask_to_copper_clearance": 0.005,
         "use_height_for_length_calcs": true
       },
       "teardrop_options": [
@@ -567,7 +559,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "Power_Board_PD_240W.step",
       "svg": "",
       "vrml": ""
     },
@@ -866,7 +858,7 @@
         "uuid": "dccfca4c-1354-40bc-b51e-4e817b3777d6"
       }
     ],
-    "used_designators": "#PWR1-24,#PWR26-54,C1-66,D1-3,IC3,J1-3,L1-2,Q1-6,R1-28,U1-5",
+    "used_designators": "#FLG1-2,#PWR1-24,#PWR26-54,C1-66,D1-3,IC3,J1-3,L1-2,Q1-6,R1-28,U1-5",
     "variants": []
   },
   "sheets": [
